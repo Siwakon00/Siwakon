@@ -1,76 +1,826 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUNLAB | Digital Twin โรงงานรองเท้าวิ่ง</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUNLAB | Digital Twin 3D สายการผลิตรองเท้าวิ่ง</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Kanit:wght@300;400;500;600;700&display=swap');
-:root{--bg:#0a1015;--panel:#111a21;--panel2:#16222a;--line:#26343d;--text:#e8f1ef;--muted:#82969a;--mint:#72f0c1;--blue:#72baff;--yellow:#f4c760;--red:#ff6b6b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Kanit',sans-serif;font-size:14px}.top{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0c1419}.brand{display:flex;align-items:center;gap:12px}.logo{width:34px;height:34px;background:var(--mint);color:#08120f;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:18px}.brand strong{font-size:15px;letter-spacing:.1em}.brand small{display:block;color:var(--muted);font:10px 'IBM Plex Mono';letter-spacing:.12em}.topright{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}.live{color:var(--mint);font-family:'IBM Plex Mono';font-size:11px}.live:before{content:'';display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-right:8px;box-shadow:0 0 8px var(--mint)}main{padding:18px 22px 26px;max-width:1600px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}.heading h1{margin:0;font-size:24px;font-weight:500}.heading p{margin:2px 0 0;color:var(--muted);font-size:12px}.mono{font-family:'IBM Plex Mono',monospace}.controls{display:flex;gap:7px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 13px;border-radius:7px;font:12px 'Kanit';cursor:pointer}.btn:hover{border-color:var(--mint)}.btn.primary{background:var(--mint);color:#07130f;border-color:var(--mint);font-weight:600}.btn.warn{color:var(--yellow)}.speed{display:flex;align-items:center;gap:6px;margin-left:8px;color:var(--muted);font:11px 'IBM Plex Mono'}input[type=range]{accent-color:var(--mint);width:82px}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}.kpi{padding:12px 15px;min-height:78px}.kpi label,.label{color:var(--muted);font-size:11px;letter-spacing:.04em}.kpi strong{display:block;font:600 23px 'IBM Plex Mono';margin-top:4px}.kpi span{font-size:10px;color:var(--muted);margin-left:4px}.main-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px}.scene-panel{height:440px;position:relative;overflow:hidden}.scene-panel canvas{display:block;width:100%;height:100%}.scene-title{position:absolute;top:13px;left:15px;pointer-events:none}.scene-title b{font-size:13px;font-weight:500}.scene-title small{display:block;color:var(--muted);font:10px 'IBM Plex Mono';margin-top:2px}.legend{position:absolute;right:14px;top:13px;display:flex;gap:12px;background:#10191cdd;padding:7px 10px;border:1px solid var(--line);border-radius:7px;color:#b6c7c6;font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.scene-help{position:absolute;bottom:9px;left:14px;color:#8b9c9e;font-size:10px;pointer-events:none}.sidebar{padding:13px;max-height:440px;overflow:auto}.panel-title{font-size:13px;font-weight:500;margin-bottom:10px}.field{display:grid;grid-template-columns:1fr 94px;align-items:center;margin:8px 0;color:#aebcbe;font-size:11px}.field input,.field select{width:100%;background:#0c1419;border:1px solid var(--line);border-radius:5px;padding:6px 7px;color:var(--text);font:11px 'IBM Plex Mono'}.fields-note{font-size:10px;color:#6f8387;border-top:1px solid var(--line);padding-top:9px;margin-top:10px;line-height:1.5}.stations{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.station-card{padding:10px 11px;min-height:98px;position:relative;overflow:hidden}.station-card:before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sc)}.sthead{display:flex;align-items:center;justify-content:space-between}.stname{font-size:11px;font-weight:500}.ststate{font:9px 'IBM Plex Mono';color:var(--mint)}.stmetric{margin-top:11px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.stmetric b{color:var(--text);font:12px 'IBM Plex Mono'}.lower{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}.lower .panel{padding:12px 14px;height:180px}.chart-head{display:flex;justify-content:space-between;align-items:center}.chart-head b{font-size:12px;font-weight:500}.chart-head span{font-size:10px;color:var(--muted)}canvas.chart{width:100%;height:123px;margin-top:5px}.station-util{display:flex;flex-direction:column;gap:8px;margin-top:9px}.utilrow{display:grid;grid-template-columns:85px 1fr 35px;gap:7px;align-items:center;font-size:10px;color:#a9b8ba}.bar{height:7px;background:#26343a;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:10px}.insight{font-size:11px;color:#afbfbe;line-height:1.6;margin-top:10px}.insight strong{color:var(--yellow)}.bottom{display:flex;justify-content:space-between;color:#62767a;font-size:10px;margin-top:11px}.toast{position:fixed;right:20px;bottom:20px;background:#202d31;border:1px solid var(--line);padding:10px 14px;border-radius:8px;display:none;z-index:5}.event{color:var(--yellow)}
-@media(max-width:980px){.main-grid{grid-template-columns:1fr}.sidebar{max-height:none}.scene-panel{height:390px}.stations{grid-template-columns:repeat(3,1fr)}.lower{grid-template-columns:1fr 1fr}.lower .panel:first-child{grid-column:span 2}}@media(max-width:620px){main{padding:12px}.top{padding:0 13px}.topright .mono{display:none}.heading{align-items:flex-start;gap:10px;flex-direction:column}.controls{flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,1fr)}.kpis .kpi:last-child{grid-column:span 2}.stations{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.lower .panel:first-child{grid-column:auto}.scene-panel{height:330px}}
-</style></head><body>
-<header class="top"><div class="brand"><div class="logo">R</div><div><strong>RUNLAB <span style="color:var(--mint)">/</span> TWIN</strong><small>FOOTWEAR PRODUCTION SIMULATOR</small></div></div><div class="topright"><span class="mono">MODEL · RS-01 / EVA RUNNER</span><span class="live" id="liveText">หยุดจำลอง</span></div></header>
-<main><div class="heading"><div><h1>สายการผลิตรองเท้าวิ่ง <span style="color:var(--mint)">/</span> Digital Twin</h1><p>แบบจำลองการไหลงาน 5 สถานี · U-Shape · ใช้ฝึกวางแผนกำลังการผลิตและวิเคราะห์คอขวด</p></div><div class="controls"><button class="btn primary" id="startBtn">▶ เริ่ม</button><button class="btn" id="pauseBtn">Ⅱ หยุด</button><button class="btn" id="resetBtn">↺ รีเซ็ต</button><button class="btn warn" id="eventBtn">⚡ สุ่มเหตุการณ์</button><div class="speed">ความเร็ว <input id="speed" type="range" min="1" max="10" value="1"><b id="speedVal">1x</b></div></div></div>
-<section class="kpis"><div class="card kpi"><label>ผลผลิตสะสม</label><strong id="out">0 <span>คู่</span></strong></div><div class="card kpi"><label>อัตราผลิตปัจจุบัน</label><strong id="rate">0 <span>คู่/ชม.</span></strong></div><div class="card kpi"><label>WIP ในระบบ</label><strong id="wip">0 <span>คู่</span></strong></div><div class="card kpi"><label>OEE โดยประมาณ</label><strong id="oee">— <span>%</span></strong></div><div class="card kpi"><label>เวลาจำลอง / เป้ารายวัน</label><strong id="clock">00:00 <span id="targetText">เป้า 1,200</span></strong></div></section>
-<div class="main-grid"><section class="panel scene-panel"><div class="scene-title"><b>ผังโรงงาน 3 มิติ · U-CELL</b><small>พื้นที่ 24 × 16 m · ลากเพื่อหมุน / scroll เพื่อซูม</small></div><div class="legend"><span><i class="dot" style="background:#72f0c1"></i>ทำงาน</span><span><i class="dot" style="background:#f4c760"></i>รอ</span><span><i class="dot" style="background:#ff6b6b"></i>เสีย/ติด</span></div><div class="scene-help">ชิ้นงานเคลื่อนที่ตามลำดับ S1 → S2 → S3 → S4 → S5 · buffer แสดงเป็นจุดวงกลม</div></section>
-<aside class="panel sidebar"><div class="panel-title">แผงควบคุมการทดลอง</div><div class="field"><label>ขนาด lot (คู่)</label><input id="lot" type="number" min="1" value="20"></div><div class="field"><label>จำนวนกะ / วัน</label><input id="shifts" type="number" min="1" max="3" value="2"></div><div class="field"><label>เวลาทำงาน / กะ (ชม.)</label><input id="shiftHours" type="number" min="1" max="12" value="8"></div><div class="field"><label>เป้าหมาย (คู่/วัน)</label><input id="demand" type="number" min="1" value="1200"></div><div class="field"><label>Buffer ระหว่างสถานี (คู่)</label><input id="buffer" type="number" min="1" value="12"></div><div class="field"><label>อัตราเสียเครื่อง / ชม. (%)</label><input id="downtime" type="number" min="0" max="90" value="4"></div><div class="fields-note">เปลี่ยนจำนวนเครื่องได้จากการ์ดสถานีด้านล่าง · ค่าเริ่มต้นเป็นสมมติฐานเพื่อการเรียน ไม่ใช่ข้อมูลโรงงานจริง</div></aside></div>
-<div class="stations" id="stationCards"></div>
-<div class="lower"><div class="panel"><div class="chart-head"><b>ผลผลิตจริงเทียบเป้าหมาย</b><span>สะสม · คู่</span></div><canvas class="chart" id="outputChart"></canvas></div><div class="panel"><div class="chart-head"><b>Utilization รายสถานี</b><span>เวลาทำงาน</span></div><div class="station-util" id="utilList"></div></div><div class="panel"><div class="chart-head"><b>วิเคราะห์สถานการณ์</b><span id="eventStatus">พร้อม</span></div><div class="insight" id="insight">กด <strong>เริ่ม</strong> เพื่อเดินแบบจำลอง สังเกตการสะสม WIP และ utilization เพื่อหาคอขวดก่อนปรับจำนวนเครื่อง</div></div></div><div class="bottom"><span>RUNLAB EDUCATIONAL DIGITAL TWIN · เวลาจำลองเป็นแบบเร่งความเร็ว</span><span>โมเดลย่อส่วนเพื่อการเรียนรู้ · ไม่ใช่แบบจำลองรับรองการผลิต</span></div></main><div class="toast" id="toast"></div>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Kanit:wght@300;400;500;600;700&display=swap');
+  :root {
+    --bg: #0a1015; --panel: #111a21; --panel2: #16222a; --line: #26343d;
+    --text: #e8f1ef; --muted: #82969a; --mint: #72f0c1; --blue: #72baff;
+    --yellow: #f4c760; --red: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Kanit', sans-serif; font-size: 14px; }
+  .top { height: 64px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: #0c1419; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 34px; height: 34px; background: var(--mint); color: #08120f; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+  .brand strong { font-size: 15px; letter-spacing: .1em; }
+  .brand small { display: block; color: var(--muted); font: 10px 'IBM Plex Mono'; letter-spacing: .12em; }
+  .topright { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 12px; }
+  .live { color: var(--mint); font-family: 'IBM Plex Mono'; font-size: 11px; }
+  .live:before { content: ''; display: inline-block; width: 7px; height: 7px; background: var(--mint); border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px var(--mint); }
+  main { padding: 18px 22px 26px; max-width: 1600px; margin: auto; }
+  .heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+  .heading h1 { margin: 0; font-size: 24px; font-weight: 500; }
+  .heading p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .controls { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 8px 13px; border-radius: 7px; font: 12px 'Kanit'; cursor: pointer; transition: .15s; }
+  .btn:hover { border-color: var(--mint); }
+  .btn.primary { background: var(--mint); color: #07130f; border-color: var(--mint); font-weight: 600; }
+  .btn.warn { color: var(--yellow); }
+  .btn.info { color: var(--blue); border-color: #2b4e6e; }
+  .speed { display: flex; align-items: center; gap: 6px; margin-left: 8px; color: var(--muted); font: 11px 'IBM Plex Mono'; }
+  input[type=range] { accent-color: var(--mint); width: 82px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 12px; }
+  .card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .kpi { padding: 12px 15px; min-height: 78px; }
+  .kpi label { color: var(--muted); font-size: 11px; }
+  .kpi strong { display: block; font: 600 23px 'IBM Plex Mono'; margin-top: 4px; }
+  .kpi span { font-size: 10px; color: var(--muted); margin-left: 4px; }
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 295px; gap: 12px; }
+  .scene-panel { height: 440px; position: relative; overflow: hidden; }
+  .scene-panel canvas { display: block; width: 100%; height: 100%; }
+  .scene-title { position: absolute; top: 13px; left: 15px; pointer-events: none; }
+  .scene-title b { font-size: 13px; font-weight: 500; }
+  .scene-title small { display: block; color: var(--muted); font: 10px 'IBM Plex Mono'; margin-top: 2px; }
+  .legend { position: absolute; right: 14px; top: 13px; display: flex; gap: 12px; background: #10191cdd; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; color: #b6c7c6; font-size: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .scene-help { position: absolute; bottom: 9px; left: 14px; color: #8b9c9e; font-size: 10px; pointer-events: none; }
+  .sidebar { padding: 13px; max-height: 440px; overflow: auto; }
+  .panel-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  .field { display: grid; grid-template-columns: 1fr 88px; align-items: center; margin: 8px 0; color: #aebcbe; font-size: 11px; gap: 6px; }
+  .field input { width: 100%; background: #0c1419; border: 1px solid var(--line); border-radius: 5px; padding: 6px 7px; color: var(--text); font: 11px 'IBM Plex Mono'; }
+  .fields-note { font-size: 10px; color: #6f8387; border-top: 1px solid var(--line); padding-top: 9px; margin-top: 10px; line-height: 1.55; }
+  .stations { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+  .station-card { padding: 10px 11px; min-height: 112px; position: relative; overflow: hidden; }
+  .station-card:before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sc); }
+  .sthead { display: flex; align-items: center; justify-content: space-between; }
+  .stname { font-size: 11px; font-weight: 600; }
+  .ststate { font: 10px 'IBM Plex Mono'; font-weight: 600; }
+  .stsub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .stmetric { margin-top: 8px; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+  .stmetric b { color: var(--text); font: 12px 'IBM Plex Mono'; }
+  .lower { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 10px; }
+  .lower .panel { padding: 12px 14px; height: 185px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: center; }
+  .chart-head b { font-size: 12px; font-weight: 500; }
+  .chart-head span { font-size: 10px; color: var(--muted); }
+  canvas.chart { width: 100%; height: 128px; margin-top: 5px; }
+  .station-util { display: flex; flex-direction: column; gap: 8px; margin-top: 9px; }
+  .utilrow { display: grid; grid-template-columns: 82px 1fr 35px; gap: 7px; align-items: center; font-size: 10px; color: #a9b8ba; }
+  .bar { height: 7px; background: #26343a; border-radius: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--mint); border-radius: 10px; transition: width .2s; }
+  .insight { font-size: 11px; color: #afbfbe; line-height: 1.65; margin-top: 9px; }
+  .insight strong { color: var(--yellow); }
+  .bottom { display: flex; justify-content: space-between; color: #62767a; font-size: 10px; margin-top: 12px; }
+  .toast { position: fixed; right: 20px; bottom: 20px; background: #202d31; border: 1px solid var(--mint); padding: 10px 14px; border-radius: 8px; display: none; z-index: 20; font-size: 12px; }
+  /* หน้าต่างสรุปผลและโจทย์นักศึกษา */
+  .modal-bg { position: fixed; inset: 0; background: rgba(5,10,14,.78); display: none; place-items: center; z-index: 30; padding: 16px; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; max-width: 650px; width: 100%; padding: 20px 24px; max-height: 90vh; overflow: auto; }
+  .modal h2 { margin: 0 0 8px; font-size: 18px; color: var(--mint); }
+  .modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .modal-stat { background: var(--panel2); padding: 10px; border-radius: 8px; border: 1px solid var(--line); }
+  .modal-stat small { color: var(--muted); font-size: 10px; display: block; }
+  .modal-stat b { font: 600 18px 'IBM Plex Mono'; }
+  .prompt-box { background: #0c1419; border-left: 3px solid var(--yellow); padding: 12px 14px; border-radius: 6px; margin-top: 12px; font-size: 12px; line-height: 1.7; }
+  @media(max-width:980px){ .main-grid{grid-template-columns:1fr} .sidebar{max-height:none} .stations{grid-template-columns:repeat(3,1fr)} .lower{grid-template-columns:1fr 1fr} .lower .panel:first-child{grid-column:span 2} }
+  @media(max-width:620px){ main{padding:12px} .kpis{grid-template-columns:repeat(2,1fr)} .stations{grid-template-columns:repeat(2,1fr)} .lower{grid-template-columns:1fr} .modal-grid{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">R</div>
+    <div>
+      <strong>RUNLAB <span style="color:var(--mint)">/</span> TWIN</strong>
+      <small>FOOTWEAR PRODUCTION SIMULATOR</small>
+    </div>
+  </div>
+  <div class="topright">
+    <span class="mono">MODEL · RS-01 / EVA-PEBA RUNNER</span>
+    <span class="live" id="liveText">หยุดจำลอง</span>
+  </div>
+</header>
+
+<main>
+  <div class="heading">
+    <div>
+      <h1>สายการผลิตรองเท้าวิ่ง <span style="color:var(--mint)">/</span> Digital Twin 3D</h1>
+      <p>แบบจำลองการไหลงาน 5 สถานี · ผังตัวอักษร U (24 × 16 ม.) · โมเดลเครื่องจักร Low-poly แยกตามกระบวนการจริง</p>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="startBtn">▶ เริ่ม</button>
+      <button class="btn" id="pauseBtn">Ⅱ หยุด</button>
+      <button class="btn" id="resetBtn">↺ รีเซ็ต</button>
+      <button class="btn warn" id="eventBtn">⚡ สุ่มเหตุการณ์</button>
+      <button class="btn info" id="summaryBtn">📊 สรุปผล & โจทย์</button>
+      <div class="speed">ความเร็ว <input id="speed" type="range" min="1" max="10" value="3"><b id="speedVal">3x</b></div>
+    </div>
+  </div>
+
+  <section class="kpis">
+    <div class="card kpi"><label>ผลผลิตสะสม (ของดี)</label><strong id="out">0 <span>คู่</span></strong></div>
+    <div class="card kpi"><label>อัตราผลิตปัจจุบัน</label><strong id="rate">0 <span>คู่/ชม.</span></strong></div>
+    <div class="card kpi"><label>WIP ในระบบทั้งหมด</label><strong id="wip">0 <span>คู่</span></strong></div>
+    <div class="card kpi"><label>OEE โดยประมาณ</label><strong id="oee">— <span>%</span></strong></div>
+    <div class="card kpi"><label>เวลาจำลอง / เป้ารายวัน</label><strong id="clock">00:00 <span id="targetText">เป้า 1,200</span></strong></div>
+  </section>
+
+  <div class="main-grid">
+    <section class="panel scene-panel">
+      <div class="scene-title">
+        <b>ผังโรงงาน 3 มิติ · U-CELL LAYOUT</b>
+        <small>พื้นที่ 24 × 16 m · ลากเพื่อหมุน / scroll เพื่อซูม</small>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#72f0c1"></i>ทำงาน</span>
+        <span><i class="dot" style="background:#f4c760"></i>รอ/Setup</span>
+        <span><i class="dot" style="background:#ff6b6b"></i>เสีย/ติด</span>
+      </div>
+      <div class="scene-help">รองเท้าเคลื่อนที่: S1 ฉีด Midsole → S2 CNC/ตัดแต่ง → S3 เตรียมหน้าผ้า → S4 ทากาว/QC → S5 แพ็ก · จุดสีขาวด้านข้างคือ Buffer</div>
+    </section>
+
+    <aside class="panel sidebar">
+      <div class="panel-title">แผงควบคุมตัวแปรการทดลอง</div>
+      <div class="field"><label>ขนาด Lot (คู่/ล็อต)</label><input id="lot" type="number" min="5" value="25"></div>
+      <div class="field"><label>จำนวนกะ / วัน</label><input id="shifts" type="number" min="1" max="3" value="2"></div>
+      <div class="field"><label>เวลาทำงาน / กะ (ชม.)</label><input id="shiftHours" type="number" min="1" max="12" value="8"></div>
+      <div class="field"><label>ความต้องการต่อวัน (คู่)</label><input id="demand" type="number" min="1" value="1200"></div>
+      <div class="field"><label>Buffer ระหว่างสถานี (คู่)</label><input id="buffer" type="number" min="1" max="30" value="12"></div>
+      <div class="field"><label>อัตราเสียเครื่อง/ชม. (%)</label><input id="downtime" type="number" min="0" max="90" value="4"></div>
+      <div class="fields-note">
+        • ปรับจำนวนเครื่องจักร (Machines) ได้จากการ์ดสถานีด้านล่าง<br>
+        • สถานี S2 มีเวลา Setup 5 นาทีเมื่อเปลี่ยน Lot ใหม่<br>
+        • สีไฟบนหลังคาเครื่องจักรใน 3D จะเปลี่ยนตามสถานะจริงอัตโนมัติ
+      </div>
+    </aside>
+  </div>
+
+  <div class="stations" id="stationCards"></div>
+
+  <div class="lower">
+    <div class="panel">
+      <div class="chart-head"><b>กราฟเปรียบเทียบผลผลิตจริงกับเป้าหมาย</b><span>เส้นประฟ้า = เป้าหมายสะสม</span></div>
+      <canvas class="chart" id="outputChart"></canvas>
+    </div>
+    <div class="panel">
+      <div class="chart-head"><b>Utilization รายสถานี</b><span>อัตราการใช้เครื่อง</span></div>
+      <div class="station-util" id="utilList"></div>
+    </div>
+    <div class="panel">
+      <div class="chart-head"><b>วิเคราะห์คอขวด & เหตุการณ์</b><span id="eventStatus" style="color:var(--yellow)">พร้อม</span></div>
+      <div class="insight" id="insight">กด <strong>เริ่ม</strong> เพื่อเดินแบบจำลอง สังเกตสีไฟเครื่องจักร, WIP และกราฟผลผลิตเพื่อค้นหาตำแหน่งคอขวด</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <span>RUNLAB EDUCATIONAL DIGITAL TWIN · Three.js Single HTML File</span>
+    <span>Tip: กดปุ่ม "สรุปผล & โจทย์" เมื่อต้องการประเมินผลการปรับแผนการผลิต</span>
+  </div>
+</main>
+
+<!-- หน้าต่างสรุปผลหลังรันและโจทย์สำหรับนักศึกษา -->
+<div class="modal-bg" id="summaryModal">
+  <div class="modal">
+    <h2>📊 สรุปผลการจำลอง & โจทย์วิเคราะห์</h2>
+    <p style="margin:0;color:var(--muted);font-size:12px;">ข้อมูล ณ เวลาจำลอง <span id="mTime" class="mono">00:00</span> (เป้าหมาย <span id="mDemand">1,200</span> คู่/วัน)</p>
+    <div class="modal-grid">
+      <div class="modal-stat"><small>ผลผลิตจริง (ของดี)</small><b id="mOut">0 คู่</b></div>
+      <div class="modal-stat"><small>อัตราผลิตปัจจุบัน</small><b id="mRate">0 คู่/ชม.</b></div>
+      <div class="modal-stat"><small>OEE รวมโดยประมาณ</small><b id="mOee">0%</b></div>
+      <div class="modal-stat"><small>WIP ค้างในระบบ</small><b id="mWip">0 คู่</b></div>
+      <div class="modal-stat"><small>คอขวดเชิงกำลังผลิต</small><b id="mBottle" style="color:var(--yellow)">-</b></div>
+      <div class="modal-stat"><small>ของเสียสะสม (Scrap)</small><b id="mScrap" style="color:var(--red)">0 คู่</b></div>
+    </div>
+    <div class="prompt-box" id="mQuestion"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="btn primary" id="closeModalBtn">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// RUNLAB: digital twin เพื่อการเรียนการสอน — พารามิเตอร์ทั้งหมดเป็นค่าเริ่มต้นสมมติ
-const defs=[
- {name:'ฉีดขึ้นรูป Midsole',short:'S1 · MOLD',ct:42,m:2,scrap:2,color:0x55c7b2},
- {name:'ตัดแต่ง + CNC Buffing',short:'S2 · TRIM',ct:35,m:2,scrap:1,color:0x5d9fe8},
- {name:'เตรียม Upper / ทากาว',short:'S3 · PREP',ct:48,m:3,scrap:2,color:0xe5ad54},
- {name:'อัดประกบ + ตรวจ QC',short:'S4 · BOND/QC',ct:55,m:2,scrap:4,color:0xb078df},
- {name:'ใส่แผ่นรอง / ร้อยเชือก / แพ็ก',short:'S5 · FINISH',ct:60,m:3,scrap:1,color:0xe1767c}
-];let st=[],running=false,elapsed=0,totalOut=0,simSpeed=1,simAccum=0,events=[],chartData=[],lastRateOut=0,lastRateTime=0,realRate=0,shoeMeshes=[],scene,renderer,camera,controlsDummy,clock3=new THREE.Clock();
-function initState(){st=defs.map(d=>({...d,queue:0,progress:0,util:0,good:0,busy:0,broken:0,breakLeft:0,setupLeft:0}));}
-const $=id=>document.getElementById(id);function num(id){return Math.max(0,Number($(id).value)||0)}
-function fmtTime(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
-function createCards(){ $('stationCards').innerHTML=st.map((s,i)=>`<div class="card station-card" style="--sc:#${s.color.toString(16).padStart(6,'0')}"><div class="sthead"><span class="stname">${s.short}</span><span class="ststate" id="state${i}">รอ</span></div><div class="field" style="margin:7px 0 0;grid-template-columns:1fr 55px"><label style="font-size:10px">เครื่อง / CT ${s.ct}s</label><input id="machines${i}" type="number" min="1" max="10" value="${s.m}" style="padding:4px"></div><div class="stmetric"><span>ใช้กำลัง</span><b id="util${i}">0%</b></div></div>`).join('');$('utilList').innerHTML=st.map((s,i)=>`<div class="utilrow"><span>${s.short}</span><div class="bar"><i id="bar${i}" style="width:0%"></i></div><span id="utilSmall${i}">0%</span></div>`).join('');}
-// สร้างฉากโรงงาน U-shape ด้วย geometry low-poly โดยไม่ต้องใช้ไฟล์โมเดลภายนอก
-function init3D(){const el=document.querySelector('.scene-panel');scene=new THREE.Scene();scene.background=new THREE.Color(0x10191d);scene.fog=new THREE.Fog(0x10191d,32,65);camera=new THREE.PerspectiveCamera(42,el.clientWidth/el.clientHeight,.1,100);camera.position.set(18,20,25);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(el.clientWidth,el.clientHeight);renderer.shadowMap.enabled=true;el.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xd7f3ef,0x25313a,2));let sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(0,18,10);sun.castShadow=true;scene.add(sun);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,22),new THREE.MeshStandardMaterial({color:0x1a252a,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);let grid=new THREE.GridHelper(24,24,0x34464b,0x27353a);grid.position.y=.01;scene.add(grid);
- // ทางเดิน U: เริ่มซ้ายล่าง → ซ้ายบน → ขวาบน → ขวาล่าง
- const pos=[[-8,0,5],[-8,0,-4],[0,0,-4],[8,0,-4],[8,0,5]];
- // สายพานแยกช่วง
- const paths=[[[-8,5],[-8,-4]],[[-8,-4],[0,-4]],[[0,-4],[8,-4]],[[8,-4],[8,5]]];paths.forEach(p=>{let a=new THREE.Vector3(p[0][0],.12,p[0][1]),b=new THREE.Vector3(p[1][0],.12,p[1][1]),d=b.clone().sub(a);let mesh=new THREE.Mesh(new THREE.BoxGeometry(.85,.18,d.length()),new THREE.MeshStandardMaterial({color:0x35464a,metalness:.4,roughness:.6}));mesh.position.copy(a.add(b).multiplyScalar(.5));mesh.rotation.y=Math.atan2(d.x,d.z);mesh.castShadow=true;scene.add(mesh);});
- // segment เชื่อมระหว่างปลาย U และ marker ทางเดิน
- for(let i=0;i<4;i++){let a=new THREE.Vector3(pos[i][0],.13,pos[i][2]),b=new THREE.Vector3(pos[i+1][0],.13,pos[i+1][2]),mid=a.clone().add(b).multiplyScalar(.5),d=b.clone().sub(a);let belt=new THREE.Mesh(new THREE.BoxGeometry(.95,.2,d.length()),new THREE.MeshStandardMaterial({color:0x26373a}));belt.position.copy(mid);belt.rotation.y=Math.atan2(d.x,d.z);scene.add(belt);}
- st.forEach((s,i)=>{let g=new THREE.Group();g.position.set(...pos[i]);scene.add(g);const c=new THREE.MeshStandardMaterial({color:s.color,roughness:.55});const dark=new THREE.MeshStandardMaterial({color:0x25343a,metalness:.45});
- let base=new THREE.Mesh(new THREE.BoxGeometry(3.1,.55,2.2),dark);base.position.y=.35;base.castShadow=true;g.add(base);let body=new THREE.Mesh(new THREE.BoxGeometry(2.15,1.55,1.45),c);body.position.set(0,1.35,0);body.castShadow=true;g.add(body);
- let top=new THREE.Mesh(new THREE.BoxGeometry(1.1,.14,1.1),dark);top.position.set(0,2.22,0);g.add(top);let lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshStandardMaterial({color:0x72f0c1,emissive:0x174b38}));lamp.position.set(.85,2.1,.55);lamp.name='lamp';g.add(lamp);
- // ป้ายสถานีลอยเหนือเครื่อง
- let cv=document.createElement('canvas');cv.width=512;cv.height=100;let ctx=cv.getContext('2d');ctx.fillStyle='#10191ddd';ctx.fillRect(0,0,512,100);ctx.fillStyle='#'+s.color.toString(16).padStart(6,'0');ctx.font='bold 38px sans-serif';ctx.fillText(s.short,18,62);let tex=new THREE.CanvasTexture(cv);let sign=new THREE.Mesh(new THREE.PlaneGeometry(3.1,.62),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));sign.position.set(0,3.3,0);sign.rotation.x=-.24;g.add(sign);
- // buffer tokens แสดงด้านข้างสถานี
- for(let j=0;j<4;j++){let token=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.11,8),new THREE.MeshStandardMaterial({color:0xdce9e4}));token.position.set(-1.8+j*.36,.2,1.45);g.add(token);}
- });
- // รองเท้ารุ่นจำลองประกอบจาก shape extrusion
- for(let k=0;k<10;k++){let group=makeShoe();scene.add(group);shoeMeshes.push(group);}
- // Orbit แบบเบา ๆ ใช้ pointer drag และ wheel โดยไม่พึ่ง addon
- let drag=false,prev={x:0,y:0},theta=Math.atan2(camera.position.x,camera.position.z),phi=Math.acos(camera.position.y/camera.position.length()),radius=camera.position.length();renderer.domElement.addEventListener('pointerdown',e=>{drag=true;prev={x:e.clientX,y:e.clientY};});window.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-prev.x)*.006;phi=Math.max(.25,Math.min(1.35,phi+(e.clientY-prev.y)*.005));prev={x:e.clientX,y:e.clientY};camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0);});renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(15,Math.min(42,radius+e.deltaY*.025));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0);});window.addEventListener('resize',()=>{camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);});
- }
-function makeShoe(){let g=new THREE.Group();let mat=new THREE.MeshStandardMaterial({color:0xe8eee9,roughness:.7}),soleMat=new THREE.MeshStandardMaterial({color:0x72f0c1,roughness:.65});let shape=new THREE.Shape();shape.moveTo(-.8,-.28);shape.quadraticCurveTo(-.72,-.52,-.25,-.42);shape.lineTo(.38,-.36);shape.quadraticCurveTo(.78,-.26,.72,-.02);shape.lineTo(.48,.14);shape.lineTo(-.35,.1);shape.quadraticCurveTo(-.75,.12,-.8,-.28);let geom=new THREE.ExtrudeGeometry(shape,{depth:.23,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.04,bevelThickness:.05});let shoe=new THREE.Mesh(geom,mat);shoe.rotation.x=Math.PI/2;shoe.position.y=.38;shoe.castShadow=true;g.add(shoe);let sole=new THREE.Mesh(new THREE.BoxGeometry(1.5,.16,.38),soleMat);sole.position.set(-.02,.15,.08);g.add(sole);return g;}
-function updateShoePositions(){if(!shoeMeshes.length)return;let coords=[[-8,5],[-8,-4],[0,-4],[8,-4],[8,5]];let maxB=num('buffer')||12;let token=0;for(let i=0;i<st.length;i++)token+=st[i].queue+ (st[i].progress>0?1:0);for(let j=0;j<shoeMeshes.length;j++){let m=shoeMeshes[j];if(j>=Math.min(shoeMeshes.length,token)){m.visible=false;continue}m.visible=true;let stage=j%5;let fraction=((elapsed*.5+j*.41)%1);let a=coords[stage],b=coords[Math.min(4,stage+1)];if(stage===4){a=coords[4];b=[8,5]}let x=a[0]+(b[0]-a[0])*fraction,z=a[1]+(b[1]-a[1])*fraction;m.position.set(x,0.8,z);m.rotation.y=stage===0||stage===4?0:Math.PI/2;}}
-function rendererLoop(){requestAnimationFrame(rendererLoop);if(renderer){if(running){let dt=clock3.getDelta()*simSpeed;simAccum+=dt;while(simAccum>=1){tick();simAccum-=1}}else clock3.getDelta();updateShoePositions();renderer.render(scene,camera);}}
-// Discrete-event approximation: one simulated second per tick, finite buffer, parallel machine capacity and random failures
-function tick(){elapsed++;let cap=Math.max(1,num('buffer'));for(let i=st.length-1;i>=0;i--){let s=st[i];if(s.broken>0){s.broken--;continue}let down=num('downtime')/100/3600;if(Math.random()<down){s.broken=25+Math.floor(Math.random()*50);events.push(`${s.short} หยุดเครื่องชั่วคราว`);showToast(`เครื่อง ${s.short} หยุดชั่วคราว`);continue}
- let machines=Math.max(1,Number($('machines'+i)?.value)||s.m);s.m=machines;let capacity=machines;
- if(s.progress>0){s.progress--;s.busy++;if(s.progress<=0){if(Math.random()*100>=s.scrap){if(i===st.length-1){totalOut++;s.good++}else st[i+1].queue=Math.min(cap,st[i+1].queue+1)}else events.push(`${s.short} พบงานเสีย`);}}
- if(s.progress<=0&&s.queue>0){s.queue--;s.progress=s.ct-1;s.busy++;}
- // ป้อนงานเข้ากระบวนการแรกให้เต็มกำลังโดยยึด lot เป็นจังหวะ
- if(i===0&&s.queue<cap&&totalOut+s.queue<Math.max(1,num('lot'))*Math.ceil((elapsed*s.m)/(s.ct*Number($('lot').value||20))))s.queue=Math.min(cap,s.queue+1);
- }
- if(elapsed%5===0){let n=st.reduce((a,s)=>a+s.good,0);chartData.push({t:elapsed,out:totalOut});if(chartData.length>80)chartData.shift();realRate=Math.max(0,(totalOut-lastRateOut)*3600/5);lastRateOut=totalOut;lastRateTime=elapsed;}
- updateUI();}
-function updateUI(){let w=st.reduce((a,s)=>a+s.queue+(s.progress>0?1:0),0);$('out').innerHTML=totalOut+' <span>คู่</span>';$('rate').innerHTML=Math.round(realRate)+' <span>คู่/ชม.</span>';$('wip').innerHTML=w+' <span>คู่</span>';$('clock').innerHTML=fmtTime(elapsed)+' <span id="targetText">เป้า '+num('demand').toLocaleString()+'</span>';
- let avg=st.reduce((a,s)=>a+Math.min(100,s.busy/Math.max(1,elapsed*(Number($('machines'+st.indexOf(s))?.value)||s.m))*100),0)/st.length;let quality=st.reduce((a,s)=>a*(1-s.scrap/100),1);let availability=1-num('downtime')/100;$('oee').innerHTML=Math.round(avg*quality*availability)+' <span>%</span>';
- st.forEach((s,i)=>{let u=Math.min(100,s.busy/Math.max(1,elapsed*(Number($('machines'+i)?.value)||s.m))*100);$('util'+i).textContent=Math.round(u)+'%';$('bar'+i).style.width=u+'%';$('utilSmall'+i).textContent=Math.round(u)+'%';let status=s.broken>0?'เสีย':(s.queue===0&&s.progress<=0?'รอ':'ทำงาน');$('state'+i).textContent=status;$('state'+i).style.color=status==='เสีย'?'var(--red)':status==='รอ'?'var(--yellow)':'var(--mint)';});
- let bott=st.reduce((a,s,i)=>s.busy/Math.max(1,s.m)>st[a].busy/Math.max(1,st[a].m)?i:a,0);let bottName=st[bott].short;let totalCap=st.map((s,i)=>Number($('machines'+i)?.value||s.m)*3600/s.ct);let trueB=totalCap.indexOf(Math.min(...totalCap));$('insight').innerHTML=`คอขวดเชิงกำลังผลิต: <strong>${st[trueB].short}</strong> (~${Math.round(totalCap[trueB])} คู่/ชม.) · WIP ${w} คู่ · ผลผลิตสะสม ${totalOut} คู่. ${w>num('buffer')*2?'Buffer สูง ควรตรวจขั้นก่อนคอขวด':'ทดลองเพิ่มเครื่องที่คอขวดหรือปรับ CT แล้วสังเกตผล'}`;$('eventStatus').textContent=events.length?events[events.length-1]:'ไม่มีเหตุการณ์';$('liveText').textContent=running?'กำลังจำลอง':'หยุดจำลอง';drawChart();}
-function drawChart(){let c=$('outputChart'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;ctx.scale(dpr,dpr);let w=r.width,h=r.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#26343d';ctx.lineWidth=1;for(let y=15;y<h;y+=30){ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(w-5,y);ctx.stroke()}let max=Math.max(200,totalOut*1.15,num('demand')*elapsed/(Math.max(1,num('shifts')*num('shiftHours')*3600))*1.25);ctx.fillStyle='#71858a';ctx.font='9px monospace';ctx.fillText('0',7,h-9);ctx.fillText(Math.round(max),2,13);let xx=i=>28+(w-36)*i/Math.max(1,Math.max(chartData.length-1,1)),yy=v=>h-10-(h-22)*v/max;ctx.strokeStyle='#72baff';ctx.setLineDash([4,4]);ctx.beginPath();let target=num('demand')*elapsed/(num('shifts')*num('shiftHours')*3600);ctx.moveTo(28,yy(target));ctx.lineTo(w-5,yy(target));ctx.stroke();ctx.setLineDash([]);if(chartData.length>1){ctx.strokeStyle='#72f0c1';ctx.lineWidth=2;ctx.beginPath();chartData.forEach((p,i)=>{let x=xx(i),y=yy(p.out);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();}}
-function showToast(t){let e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-$('startBtn').onclick=()=>{running=true;showToast('เริ่มการจำลองแล้ว')};$('pauseBtn').onclick=()=>{running=false;showToast('หยุดชั่วคราว')};$('resetBtn').onclick=()=>{running=false;elapsed=0;totalOut=0;realRate=0;lastRateOut=0;chartData=[];events=[];initState();createCards();updateUI();showToast('รีเซ็ตแบบจำลองแล้ว')};$('speed').oninput=e=>{simSpeed=Number(e.target.value);$('speedVal').textContent=simSpeed+'x'};$('eventBtn').onclick=()=>{let i=Math.floor(Math.random()*st.length),type=Math.random()<.72?'break':'material';if(type==='break'){st[i].broken=40+Math.floor(Math.random()*80);events.push(`${st[i].short} เครื่องเสีย`);showToast(`เหตุการณ์: เครื่อง ${st[i].short} ขัดข้อง`)}else{st[0].broken=35;events.push('วัตถุดิบขาด');showToast('เหตุการณ์: วัตถุดิบขาด — สถานี 1 หยุดป้อนงาน')}updateUI()};['demand','buffer','downtime'].forEach(id=>$(id).addEventListener('input',updateUI));
-initState();createCards();init3D();updateUI();rendererLoop();
-</script></body></html>
+// ============================================================================
+// 1. กำหนดข้อมูลกระบวนการผลิตรองเท้าวิ่ง 5 สถานี
+// ============================================================================
+const defs = [
+  { name: 'ฉีดพื้นชั้นกลาง (EVA/PEBA)',     short: 'S1 · MOLD',    ct: 42, m: 2, scrap: 2, setupMin: 0, color: 0x55c7b2 },
+  { name: 'ตัดแต่งขอบ/CNC Buffing',        short: 'S2 · TRIM',    ct: 35, m: 2, scrap: 1, setupMin: 5, color: 0x5d9fe8 },
+  { name: 'เตรียมหน้าผ้า/ขัดผิว',           short: 'S3 · PREP',    ct: 48, m: 3, scrap: 2, setupMin: 0, color: 0xe5ad54 },
+  { name: 'ทากาว อัดประกบพื้น & QC',       short: 'S4 · BOND/QC', ct: 55, m: 2, scrap: 4, setupMin: 0, color: 0xb078df },
+  { name: 'ใส่แผ่นรอง ร้อยเชือก & แพ็ก',    short: 'S5 · PACK',    ct: 60, m: 3, scrap: 1, color: 0xe1767c }
+];
+
+let st = [], running = false, elapsed = 0, totalOut = 0, totalScrap = 0;
+let simSpeed = 3, simAccum = 0, events = [], chartData = [];
+let lastRateOut = 0, realRate = 0;
+
+// ตัวแปรสำหรับฉาก Three.js
+let scene, renderer, camera, clock3 = new THREE.Clock();
+let shoeMeshes = [], lampMeshes = [], bufferTokenGroups = [];
+
+// ตั้งค่าเริ่มต้นของแต่ละสถานี
+function initState() {
+  st = defs.map(d => ({
+    ...d, queue: 0, progress: 0, busy: 0, good: 0, scrapCount: 0,
+    broken: 0, setupLeft: 0, processedInLot: 0
+  }));
+}
+
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, Number($(id).value) || 0);
+function fmtTime(s) {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+// สร้างการ์ดควบคุมจำนวนเครื่องแต่ละสถานี
+function createCards() {
+  $('stationCards').innerHTML = st.map((s, i) => `
+    <div class="card station-card" style="--sc:#${s.color.toString(16).padStart(6, '0')}">
+      <div class="sthead">
+        <span class="stname">${s.short}</span>
+        <span class="ststate" id="state${i}" style="color:var(--yellow)">รอ</span>
+      </div>
+      <div class="stsub">${s.name}</div>
+      <div class="field" style="margin:6px 0 0;grid-template-columns:1fr 52px">
+        <label style="font-size:10px">CT ${s.ct}s | เสีย ${s.scrap}%</label>
+        <input id="machines${i}" type="number" min="1" max="10" value="${s.m}" style="padding:3px 5px">
+      </div>
+      <div class="stmetric">
+        <span>Util: <b id="util${i}">0%</b></span>
+        <span>คิว: <b id="q${i}">0</b></span>
+      </div>
+    </div>
+  `).join('');
+
+  $('utilList').innerHTML = st.map((s, i) => `
+    <div class="utilrow">
+      <span>${s.short}</span>
+      <div class="bar"><i id="bar${i}" style="width:0%"></i></div>
+      <span id="utilSmall${i}">0%</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================================
+// ฟังก์ชันสร้างโมเดลเครื่องจักร Low-poly แยกตามลักษณะเฉพาะของทั้ง 5 สถานี
+// ============================================================================
+function buildMachineModel(index, colorHex) {
+  const g = new THREE.Group();
+  const mainMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.5 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x25343a, metalness: 0.5, roughness: 0.6 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0x9aa8ad, metalness: 0.75, roughness: 0.25 });
+
+  // ฐานเครื่องจักร (ใช้ร่วมกันทุกสถานี)
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.45, 2.2), darkMat);
+  base.position.y = 0.225;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  g.add(base);
+
+  if (index === 0) {
+    // --- S1: เครื่องฉีดขึ้นรูป EVA/PEBA (มีชุดแม่พิมพ์ + Hopper กรวยด้านบน) ---
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.35, 1.5), mainMat);
+    frame.position.set(-0.25, 1.12, 0);
+    frame.castShadow = true;
+    g.add(frame);
+
+    const moldBot = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.25, 0.9), metalMat);
+    moldBot.position.set(0.65, 0.65, 0);
+    const moldTop = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.25, 0.9), metalMat);
+    moldTop.position.set(0.65, 1.18, 0);
+    g.add(moldBot, moldTop);
+
+    [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]].forEach(([dx, dz]) => {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 8), metalMat);
+      rod.position.set(0.65 + dx, 1.0, dz);
+      g.add(rod);
+    });
+
+    const hopper = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.16, 0.75, 12), metalMat);
+    hopper.position.set(-0.55, 2.15, 0);
+    hopper.castShadow = true;
+    g.add(hopper);
+
+  } else if (index === 1) {
+    // --- S2: ตู้ CNC Buffing & ตัดแต่ง (ตู้ครอบใส + แขนกล + ท่อดูดฝุ่น) ---
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 1.1), darkMat);
+    stand.position.set(0, 0.72, 0);
+    g.add(stand);
+
+    const armMat = new THREE.MeshStandardMaterial({ color: 0xff8c42, roughness: 0.4 });
+    const arm1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.75, 0.22), armMat);
+    arm1.position.set(-0.1, 1.25, 0);
+    arm1.rotation.z = -0.35;
+    const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.16, 0.16), armMat);
+    arm2.position.set(0.25, 1.55, 0);
+    arm2.rotation.z = -0.2;
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.2, 8), metalMat);
+    head.position.set(0.55, 1.4, 0);
+    g.add(arm1, arm2, head);
+
+    const glassMat = new THREE.MeshStandardMaterial({
+      color: 0x72baff, transparent: true, opacity: 0.22, roughness: 0.1
+    });
+    const enclosure = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.65, 1.6), glassMat);
+    enclosure.position.set(0, 1.28, 0);
+    g.add(enclosure);
+
+    const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.4, 10), metalMat);
+    duct.position.set(-1.35, 1.35, -0.3);
+    duct.castShadow = true;
+    g.add(duct);
+
+  } else if (index === 2) {
+    // --- S3: โต๊ะเตรียมหน้าผ้า (โต๊ะยาว + แผงควบคุม + หุ่นรองเท้า 3 ตัว) ---
+    const table = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.55, 1.6), mainMat);
+    table.position.set(0, 0.72, 0);
+    table.castShadow = true;
+    g.add(table);
+
+    const backPanel = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.75, 0.22), darkMat);
+    backPanel.position.set(0, 1.35, -0.68);
+    g.add(backPanel);
+
+    const lastMat = new THREE.MeshStandardMaterial({ color: 0xf4e4c1, roughness: 0.6 });
+    [-0.75, 0, 0.75].forEach(ox => {
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.25, 8), metalMat);
+      stand.position.set(ox, 1.12, 0.15);
+      const last = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.6), lastMat);
+      last.position.set(ox, 1.3, 0.15);
+      g.add(stand, last);
+    });
+
+  } else if (index === 3) {
+    // --- S4: อุโมงค์อบกาว + เครื่องอัดประกบไฮดรอลิก + กล้อง QC ---
+    const tunnel = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.1, 1.3), mainMat);
+    tunnel.position.set(-0.7, 1.0, 0);
+    tunnel.castShadow = true;
+    g.add(tunnel);
+    const glow = new THREE.Mesh(
+      new THREE.BoxGeometry(1.38, 0.45, 0.75),
+      new THREE.MeshStandardMaterial({ color: 0xff7043, emissive: 0xd84315, emissiveIntensity: 0.8 })
+    );
+    glow.position.set(-0.7, 0.85, 0);
+    g.add(glow);
+
+    const pColL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.5, 0.18), darkMat);
+    pColL.position.set(0.35, 1.2, -0.45);
+    const pColR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.5, 0.18), darkMat);
+    pColR.position.set(0.35, 1.2, 0.45);
+    const pTop = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.3, 1.2), darkMat);
+    pTop.position.set(0.35, 1.95, 0);
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.65, 10), metalMat);
+    piston.position.set(0.35, 1.48, 0);
+    const pressPlate = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.75), mainMat);
+    pressPlate.position.set(0.35, 1.1, 0);
+    g.add(pColL, pColR, pTop, piston, pressPlate);
+
+    const camPole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.1, 8), metalMat);
+    camPole.position.set(1.15, 1.0, 0.65);
+    const camHead = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.24), darkMat);
+    camHead.position.set(1.15, 1.55, 0.65);
+    g.add(camPole, camHead);
+
+  } else {
+    // --- S5: โต๊ะบรรจุกล่อง + ซุ้มสแกนบาร์โค้ด + กองกล่องลูกฟูก ---
+    const beltTable = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.45, 1.3), darkMat);
+    beltTable.position.set(0, 0.68, 0);
+    g.add(beltTable);
+
+    const archL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.95, 0.18), mainMat);
+    archL.position.set(-0.2, 1.35, -0.58);
+    const archR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.95, 0.18), mainMat);
+    archR.position.set(-0.2, 1.35, 0.58);
+    const archTop = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 1.35), mainMat);
+    archTop.position.set(-0.2, 1.85, 0);
+    g.add(archL, archR, archTop);
+
+    const boxMat = new THREE.MeshStandardMaterial({ color: 0xc59a6c, roughness: 0.85 });
+    const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.35, 0.45), boxMat);
+    b1.position.set(0.75, 1.08, -0.2);
+    const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.35, 0.45), boxMat);
+    b2.position.set(0.75, 1.08, 0.32);
+    const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.32, 0.42), boxMat);
+    b3.position.set(0.75, 1.42, 0.05);
+    g.add(b1, b2, b3);
+  }
+
+  return g;
+}
+
+// ============================================================================
+// 2. สร้างฉากโรงงาน 3 มิติ (U-Shape Layout 24 x 16 ม.) ด้วย Three.js
+// ============================================================================
+function init3D() {
+  const el = document.querySelector('.scene-panel');
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x10191d);
+  scene.fog = new THREE.Fog(0x10191d, 34, 70);
+
+  camera = new THREE.PerspectiveCamera(42, el.clientWidth / el.clientHeight, 0.1, 100);
+  camera.position.set(17, 20, 24);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(el.clientWidth, el.clientHeight);
+  renderer.shadowMap.enabled = true;
+  el.appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xd7f3ef, 0x25313a, 2.0));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+  sun.position.set(5, 18, 12);
+  sun.castShadow = true;
+  scene.add(sun);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 16),
+    new THREE.MeshStandardMaterial({ color: 0x1a252a, roughness: 0.9 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.05;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const grid = new THREE.GridHelper(24, 24, 0x34464b, 0x27353a);
+  grid.position.y = 0.01;
+  scene.add(grid);
+
+  const pos = [[-8, 0, 5], [-8, 0, -4], [0, 0, -4], [8, 0, -4], [8, 0, 5]];
+
+  for (let i = 0; i < 4; i++) {
+    const a = new THREE.Vector3(pos[i][0], 0.14, pos[i][2]);
+    const b = new THREE.Vector3(pos[i + 1][0], 0.14, pos[i + 1][2]);
+    const mid = a.clone().add(b).multiplyScalar(0.5);
+    const d = b.clone().sub(a);
+    const belt = new THREE.Mesh(
+      new THREE.BoxGeometry(0.95, 0.2, d.length()),
+      new THREE.MeshStandardMaterial({ color: 0x26373a, metalness: 0.4, roughness: 0.6 })
+    );
+    belt.position.copy(mid);
+    belt.rotation.y = Math.atan2(d.x, d.z);
+    scene.add(belt);
+  }
+
+  lampMeshes = [];
+  bufferTokenGroups = [];
+
+  st.forEach((s, i) => {
+    const g = buildMachineModel(i, s.color);
+    g.position.set(...pos[i]);
+    scene.add(g);
+
+    const lampMat = new THREE.MeshStandardMaterial({
+      color: 0xf4c760, emissive: 0x6b5000, emissiveIntensity: 0.9
+    });
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 8), lampMat);
+    lamp.position.set(1.15, 2.45, 0.65);
+    g.add(lamp);
+    lampMeshes.push(lamp);
+
+    const cv = document.createElement('canvas');
+    cv.width = 512; cv.height = 100;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#10191ddd';
+    ctx.fillRect(0, 0, 512, 100);
+    ctx.fillStyle = '#' + s.color.toString(16).padStart(6, '0');
+    ctx.font = 'bold 38px sans-serif';
+    ctx.fillText(s.short, 20, 62);
+    const tex = new THREE.CanvasTexture(cv);
+    const sign = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.1, 0.62),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+    );
+    sign.position.set(0, 3.35, 0);
+    sign.rotation.x = -0.24;
+    g.add(sign);
+
+    const bufGroup = new THREE.Group();
+    bufGroup.position.set(-1.9, 0.18, 1.45);
+    g.add(bufGroup);
+    const tokens = [];
+    for (let j = 0; j < 8; j++) {
+      const tok = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 0.11, 10),
+        new THREE.MeshStandardMaterial({ color: 0xdce9e4 })
+      );
+      tok.position.set((j % 4) * 0.38, Math.floor(j / 4) * 0.14, 0);
+      tok.visible = false;
+      bufGroup.add(tok);
+      tokens.push(tok);
+    }
+    bufferTokenGroups.push(tokens);
+  });
+
+  for (let k = 0; k < 10; k++) {
+    const shoe = makeShoe();
+    scene.add(shoe);
+    shoeMeshes.push(shoe);
+  }
+
+  let drag = false, prev = { x: 0, y: 0 };
+  let theta = Math.atan2(camera.position.x, camera.position.z);
+  let phi = Math.acos(camera.position.y / camera.position.length());
+  let radius = camera.position.length();
+
+  renderer.domElement.addEventListener('pointerdown', e => { drag = true; prev = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('pointerup', () => drag = false);
+  renderer.domElement.addEventListener('pointermove', e => {
+    if (!drag) return;
+    theta -= (e.clientX - prev.x) * 0.006;
+    phi = Math.max(0.25, Math.min(1.35, phi + (e.clientY - prev.y) * 0.005));
+    prev = { x: e.clientX, y: e.clientY };
+    camera.position.set(radius * Math.sin(phi) * Math.sin(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.cos(theta));
+    camera.lookAt(0, 0, 0);
+  });
+  renderer.domElement.addEventListener('wheel', e => {
+    radius = Math.max(14, Math.min(44, radius + e.deltaY * 0.025));
+    camera.position.set(radius * Math.sin(phi) * Math.sin(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.cos(theta));
+    camera.lookAt(0, 0, 0);
+  });
+  window.addEventListener('resize', () => {
+    camera.aspect = el.clientWidth / el.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(el.clientWidth, el.clientHeight);
+  });
+}
+
+function makeShoe() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xe8eee9, roughness: 0.7 });
+  const soleMat = new THREE.MeshStandardMaterial({ color: 0x72f0c1, roughness: 0.65 });
+  const shape = new THREE.Shape();
+  shape.moveTo(-0.7, -0.25);
+  shape.quadraticCurveTo(-0.62, -0.45, -0.2, -0.35);
+  shape.lineTo(0.35, -0.3);
+  shape.quadraticCurveTo(0.7, -0.2, 0.65, 0.0);
+  shape.lineTo(0.42, 0.14);
+  shape.lineTo(-0.3, 0.08);
+  shape.quadraticCurveTo(-0.65, 0.1, -0.7, -0.25);
+  const geom = new THREE.ExtrudeGeometry(shape, { depth: 0.2, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.03, bevelThickness: 0.04 });
+  const shoe = new THREE.Mesh(geom, mat);
+  shoe.rotation.x = Math.PI / 2;
+  shoe.position.y = 0.35;
+  shoe.castShadow = true;
+  g.add(shoe);
+  const sole = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.14, 0.34), soleMat);
+  sole.position.set(-0.02, 0.15, 0.06);
+  g.add(sole);
+  return g;
+}
+
+function update3DVisuals() {
+  const coords = [[-8, 5], [-8, -4], [0, -4], [8, -4], [8, 5]];
+  const wipTotal = st.reduce((a, s) => a + s.queue + (s.progress > 0 ? 1 : 0), 0);
+
+  for (let j = 0; j < shoeMeshes.length; j++) {
+    const m = shoeMeshes[j];
+    if (j >= Math.min(shoeMeshes.length, Math.max(1, wipTotal))) { m.visible = false; continue; }
+    m.visible = running || elapsed > 0;
+    const stage = j % 4;
+    const fraction = ((elapsed * 0.3 + j * 0.37) % 1);
+    const a = coords[stage], b = coords[stage + 1];
+    m.position.set(a[0] + (b[0] - a[0]) * fraction, 0.55, a[1] + (b[1] - a[1]) * fraction);
+    m.rotation.y = (stage === 0 || stage === 3) ? 0 : Math.PI / 2;
+  }
+
+  st.forEach((s, i) => {
+    const lamp = lampMeshes[i];
+    if (lamp) {
+      if (s.broken > 0) {
+        lamp.material.color.setHex(0xff6b6b);
+        lamp.material.emissive.setHex(0x8a1c1c);
+      } else if (s.setupLeft > 0 || (s.queue === 0 && s.progress <= 0)) {
+        lamp.material.color.setHex(0xf4c760);
+        lamp.material.emissive.setHex(0x6e5200);
+      } else {
+        lamp.material.color.setHex(0x72f0c1);
+        lamp.material.emissive.setHex(0x175c43);
+      }
+    }
+    const tokens = bufferTokenGroups[i];
+    if (tokens) tokens.forEach((t, idx) => { t.visible = idx < s.queue; });
+  });
+}
+
+function rendererLoop() {
+  requestAnimationFrame(rendererLoop);
+  const dt = clock3.getDelta();
+  if (running) {
+    simAccum += dt * simSpeed;
+    while (simAccum >= 1) { tick(); simAccum -= 1; }
+  }
+  update3DVisuals();
+  renderer.render(scene, camera);
+}
+
+// ============================================================================
+// 3. กลไกการจำลอง (Discrete-Time Simulation: 1 Tick = 1 วินาทีจำลอง)
+// ============================================================================
+function tick() {
+  elapsed++;
+  const cap = Math.max(1, num('buffer'));
+  const lotSize = Math.max(1, num('lot'));
+
+  for (let i = st.length - 1; i >= 0; i--) {
+    const s = st[i];
+    const machines = Math.max(1, Number($('machines' + i)?.value) || s.m);
+    s.m = machines;
+
+    if (s.broken > 0) { s.broken--; continue; }
+    if (s.setupLeft > 0) { s.setupLeft--; continue; }
+
+    const downProb = num('downtime') / 100 / 3600;
+    if (Math.random() < downProb) {
+      s.broken = 25 + Math.floor(Math.random() * 55);
+      events.push(`${s.short} หยุดขัดข้อง`);
+      showToast(`⚠️ เครื่อง ${s.short} หยุดขัดข้องชั่วคราว`);
+      continue;
+    }
+
+    if (s.progress > 0) {
+      s.progress -= machines;
+      s.busy += machines;
+      if (s.progress <= 0) {
+        s.progress = 0;
+        s.processedInLot++;
+        if (Math.random() * 100 >= s.scrap) {
+          if (i === st.length - 1) { totalOut++; s.good++; }
+          else if (st[i + 1].queue < cap) { st[i + 1].queue++; }
+          else { s.progress = 1; }
+        } else {
+          totalScrap++;
+          s.scrapCount++;
+          events.push(`${s.short} พบงานเสีย`);
+        }
+        if (s.setupMin > 0 && s.processedInLot >= lotSize) {
+          s.processedInLot = 0;
+          s.setupLeft = s.setupMin * 60;
+          events.push(`${s.short} Setup เปลี่ยน Lot`);
+          showToast(`🔧 ${s.short} กำลัง Setup แม่พิมพ์/หัวขัด (${s.setupMin} นาที)`);
+        }
+      }
+    }
+
+    if (s.progress <= 0 && s.queue > 0) {
+      s.queue--;
+      s.progress = s.ct;
+    }
+
+    if (i === 0 && s.queue < cap) {
+      s.queue = Math.min(cap, s.queue + 1);
+    }
+  }
+
+  if (elapsed % 10 === 0) {
+    chartData.push({ t: elapsed, out: totalOut });
+    if (chartData.length > 80) chartData.shift();
+    realRate = Math.max(0, (totalOut - lastRateOut) * 3600 / 10);
+    lastRateOut = totalOut;
+  }
+  updateUI();
+}
+
+// ============================================================================
+// 4. อัปเดตตัวชี้วัด KPI กราฟ และการวิเคราะห์คอขวด
+// ============================================================================
+function getBottleneckIndex() {
+  const caps = st.map((s, i) => (Number($('machines' + i)?.value) || s.m) * 3600 / s.ct);
+  return caps.indexOf(Math.min(...caps));
+}
+
+function updateUI() {
+  const w = st.reduce((a, s) => a + s.queue + (s.progress > 0 ? 1 : 0), 0);
+  $('out').innerHTML = `${totalOut.toLocaleString()} <span>คู่</span>`;
+  $('rate').innerHTML = `${Math.round(realRate)} <span>คู่/ชม.</span>`;
+  $('wip').innerHTML = `${w} <span>คู่</span>`;
+  $('clock').innerHTML = `${fmtTime(elapsed)} <span id="targetText">เป้า ${num('demand').toLocaleString()}</span>`;
+
+  const avgUtil = st.reduce((a, s, i) => a + Math.min(100, (s.busy / Math.max(1, elapsed * (Number($('machines' + i)?.value) || s.m))) * 100), 0) / st.length;
+  const quality = (totalOut + totalScrap) > 0 ? totalOut / (totalOut + totalScrap) : 1;
+  const availability = Math.max(0, 1 - num('downtime') / 100);
+  const oeeVal = Math.round(avgUtil * quality * availability);
+  $('oee').innerHTML = `${elapsed > 0 ? oeeVal : '—'} <span>%</span>`;
+
+  st.forEach((s, i) => {
+    const m = Number($('machines' + i)?.value) || s.m;
+    const u = Math.min(100, (s.busy / Math.max(1, elapsed * m)) * 100);
+    $('util' + i).textContent = Math.round(u) + '%';
+    $('q' + i).textContent = s.queue;
+    $('bar' + i).style.width = u + '%';
+    $('utilSmall' + i).textContent = Math.round(u) + '%';
+
+    const status = s.broken > 0 ? 'เสีย' : s.setupLeft > 0 ? 'Setup' : (s.queue === 0 && s.progress <= 0 ? 'รอ' : 'ทำงาน');
+    const stEl = $('state' + i);
+    stEl.textContent = status;
+    stEl.style.color = status === 'เสีย' ? 'var(--red)' : (status === 'รอ' || status === 'Setup') ? 'var(--yellow)' : 'var(--mint)';
+  });
+
+  const trueB = getBottleneckIndex();
+  const bCap = Math.round(((Number($('machines' + trueB)?.value) || st[trueB].m) * 3600) / st[trueB].ct);
+  $('insight').innerHTML = `คอขวดเชิงกำลังผลิต: <strong>${st[trueB].short}</strong> (กำลังผลิต ~${bCap} คู่/ชม.) · ของเสียสะสม ${totalScrap} คู่<br>${w > num('buffer') * 2 ? '⚠️ พบ WIP สะสมสูง แสดงว่าสถานีหลังคอขวดหรือคอขวดเองรับงานไม่ทัน' : '💡 ลองเพิ่มจำนวนเครื่องที่สถานีคอขวด หรือปรับขนาด Lot เพื่อดูผลกระทบต่อ OEE'}`;
+  $('eventStatus').textContent = events.length ? events[events.length - 1] : 'พร้อม';
+  $('liveText').textContent = running ? 'กำลังจำลอง' : 'หยุดจำลอง';
+  drawChart();
+}
+
+function drawChart() {
+  const c = $('outputChart'), ctx = c.getContext('2d');
+  const r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr; ctx.scale(dpr, dpr);
+  const w = r.width, h = r.height;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#26343d'; ctx.lineWidth = 1;
+  for (let y = 15; y < h; y += 30) { ctx.beginPath(); ctx.moveTo(28, y); ctx.lineTo(w - 5, y); ctx.stroke(); }
+
+  const totalSec = Math.max(1, num('shifts') * num('shiftHours') * 3600);
+  const targetNow = num('demand') * (elapsed / totalSec);
+  const max = Math.max(100, totalOut * 1.15, targetNow * 1.25);
+
+  ctx.fillStyle = '#71858a'; ctx.font = '9px monospace';
+  ctx.fillText('0', 7, h - 9); ctx.fillText(Math.round(max), 2, 13);
+
+  const xx = i => 28 + ((w - 36) * i) / Math.max(1, Math.max(chartData.length - 1, 1));
+  const yy = v => h - 10 - ((h - 22) * v) / max;
+
+  ctx.strokeStyle = '#72baff'; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(28, yy(targetNow)); ctx.lineTo(w - 5, yy(targetNow)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  if (chartData.length > 1) {
+    ctx.strokeStyle = '#72f0c1'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    chartData.forEach((p, i) => { const x = xx(i), y = yy(p.out); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke();
+  }
+}
+
+function showToast(t) {
+  const e = $('toast'); e.textContent = t; e.style.display = 'block';
+  setTimeout(() => e.style.display = 'none', 2500);
+}
+
+// ============================================================================
+// 5. ผูก Event ปุ่มควบคุม & หน้าต่างสรุปผล/โจทย์นักศึกษา
+// ============================================================================
+$('startBtn').onclick = () => { running = true; showToast('▶ เริ่มการจำลองสายการผลิต'); };
+$('pauseBtn').onclick = () => { running = false; showToast('Ⅱ หยุดชั่วคราว'); };
+$('resetBtn').onclick = () => {
+  running = false; elapsed = 0; totalOut = 0; totalScrap = 0;
+  realRate = 0; lastRateOut = 0; chartData = []; events = [];
+  initState(); createCards(); updateUI(); showToast('↺ รีเซ็ตแบบจำลองเรียบร้อย');
+};
+$('speed').oninput = e => { simSpeed = Number(e.target.value); $('speedVal').textContent = simSpeed + 'x'; };
+$('eventBtn').onclick = () => {
+  const i = Math.floor(Math.random() * st.length);
+  if (Math.random() < 0.7) {
+    st[i].broken = 45 + Math.floor(Math.random() * 60);
+    events.push(`${st[i].short} เครื่องเสีย`);
+    showToast(`⚡ เหตุการณ์สุ่ม: เครื่อง ${st[i].short} ขัดข้อง!`);
+  } else {
+    st[0].broken = 40;
+    events.push('วัตถุดิบขาด');
+    showToast('⚡ เหตุการณ์สุ่ม: วัตถุดิบขาด — S1 หยุดป้อนงานชั่วคราว');
+  }
+  updateUI();
+};
+
+$('summaryBtn').onclick = () => {
+  const bIdx = getBottleneckIndex();
+  const demand = num('demand');
+  const hrs = Math.max(1, num('shifts') * num('shiftHours'));
+  const reqRate = Math.ceil(demand / hrs);
+  const w = st.reduce((a, s) => a + s.queue + (s.progress > 0 ? 1 : 0), 0);
+
+  $('mTime').textContent = fmtTime(elapsed);
+  $('mDemand').textContent = demand.toLocaleString();
+  $('mOut').textContent = totalOut.toLocaleString() + ' คู่';
+  $('mRate').textContent = Math.round(realRate) + ' คู่/ชม.';
+  $('mOee').textContent = $('oee').textContent.replace(' ', '');
+  $('mWip').textContent = w + ' คู่';
+  $('mBottle').textContent = st[bIdx].short;
+  $('mScrap').textContent = totalScrap + ' คู่';
+
+  $('mQuestion').innerHTML = `
+    <strong>📝 โจทย์วิเคราะห์สำหรับนักศึกษา:</strong><br>
+    1. เป้าหมายการผลิตอยู่ที่ <strong>${demand.toLocaleString()} คู่/วัน</strong> (เฉลี่ยต้องได้ <strong>${reqRate} คู่/ชม.</strong> ในเวลาทำงาน ${hrs} ชม./วัน) จากผลการรัน คอขวดอยู่ที่ <strong>${st[bIdx].short}</strong> คุณควรเพิ่มเครื่องจักรที่สถานีใดบ้าง และเพิ่มกี่เครื่องเพื่อให้ถึงเป้าหมาย?<br>
+    2. หากลดเวลา Setup ที่สถานี S2 หรือเพิ่มขนาด Lot จะส่งผลต่อค่า WIP และ OEE อย่างไร? ลองปรับค่าในแผงควบคุมแล้วรันเปรียบเทียบผลอีกครั้ง<br>
+    3. หากเกิดเหตุการณ์เครื่องเสียที่คอขวด ควรกำหนดขนาด Buffer ระหว่างสถานีเท่าไรจึงจะช่วยลดการหยุดชะงักของสายการผลิตได้โดยไม่ทำให้ WIP สูงเกินไป?
+  `;
+  $('summaryModal').style.display = 'grid';
+};
+$('closeModalBtn').onclick = () => $('summaryModal').style.display = 'none';
+['demand', 'buffer', 'downtime'].forEach(id => $(id).addEventListener('input', updateUI));
+
+initState(); createCards(); init3D(); updateUI(); rendererLoop();
+</script>
+</body>
+</html>
